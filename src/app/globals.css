@@ -1,52 +1,59 @@
 @import "tailwindcss";
 
-/* Dishwise · Saffron. A phone-first food app: white (or warm-black) ground, saffron fills for the
-   primary action and brand, deep amber for text links, green for "good match". See docs/DESIGN.md. */
+/* Dishwise · Creator-bright. Light-first: a soft cool-grey wash, white rounded cards, black pill
+   actions, one rose→saffron gradient for the word that matters, outlined mono tags. Saffron stays
+   on the logo tile; green still means "good match", red still means "held back". See docs/DESIGN.md. */
 
 :root {
   color-scheme: light;
-  --bg: #ffffff;
+  --bg: #f4f3f7;
   --card: #ffffff;
-  --bar: rgb(255 255 255 / 0.94);
-  --ink: #1c1913;
-  --sub: #6a6355;
-  --line: #ece5d6;
-  --surf: #f7f2e8;
+  --bar: rgb(255 255 255 / 0.86);
+  --ink: #0d0d12;
+  --sub: #5b5b69;
+  --line: #e3e2ea;
+  --surf: #efeef4;
   --brand: #f2a71b;
   --brand-ink: #1c1303;
-  --brand-soft: #fdf0d3;
-  --brand-text: #8a5a00;
+  --brand-soft: #fff1e6;
+  --brand-text: #c2410c;
+  --act: #0d0d12;
+  --act-ink: #ffffff;
   --ok: #157a55;
   --ok-soft: #e2f3eb;
   --no: #c2352b;
   --no-soft: #fbe9e7;
   --warn: #855800;
   --warn-soft: #fff1d2;
-  --scrim: rgb(20 16 8 / 0.48);
-  --shadow: 0 10px 22px -16px rgb(40 28 6 / 0.45);
-  --glow: 0 14px 28px -18px rgb(196 128 0 / 0.9);
+  --scrim: rgb(13 13 18 / 0.48);
+  --shadow: 0 18px 40px -24px rgb(30 24 60 / 0.35);
+  --float: 0 24px 50px -20px rgb(30 24 60 / 0.28), 0 2px 6px rgb(30 24 60 / 0.06);
+  --grad: linear-gradient(90deg, #f43f5e, #f97316 55%, #f2a71b);
+  --wash: linear-gradient(to right top, #ebecfc 0%, #f4f3f7 55%, #fff1e3 100%);
   --cv-japanese: #fde4d6;
   --cv-italian: #e2efdc;
   --cv-indian: #fdefcf;
   --cv-mexican: #dfeaf7;
   --cv-middle-eastern: #ece4f6;
-  --cv-default: #f7f2e8;
+  --cv-default: #f1eef6;
 }
 
 /* Set on <html> before first paint by the inline script in layout.tsx (saved choice, else the system setting). */
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #15130f;
-  --card: #201d17;
-  --bar: rgb(21 19 15 / 0.94);
-  --ink: #f5f0e6;
-  --sub: #aaa497;
-  --line: #322d24;
-  --surf: #29251e;
+  --bg: #0c0c11;
+  --card: #17171e;
+  --bar: rgb(23 23 30 / 0.86);
+  --ink: #f4f4f7;
+  --sub: #a3a3b2;
+  --line: #2a2a35;
+  --surf: #20202a;
   --brand: #f6b53c;
   --brand-ink: #1c1303;
-  --brand-soft: #3a2d12;
-  --brand-text: #f6b53c;
+  --brand-soft: #2e2016;
+  --brand-text: #fb923c;
+  --act: #f4f4f7;
+  --act-ink: #0c0c11;
   --ok: #6fd3a5;
   --ok-soft: #173327;
   --no: #ff8a7a;
@@ -54,14 +61,16 @@
   --warn: #f2c66b;
   --warn-soft: #33290f;
   --scrim: rgb(0 0 0 / 0.62);
-  --shadow: 0 10px 22px -14px rgb(0 0 0 / 0.85);
-  --glow: 0 14px 28px -18px rgb(0 0 0 / 0.9);
+  --shadow: 0 18px 40px -22px rgb(0 0 0 / 0.9);
+  --float: 0 24px 50px -20px rgb(0 0 0 / 0.8), 0 0 0 1px rgb(255 255 255 / 0.06);
+  --grad: linear-gradient(90deg, #fb7185, #fb923c 55%, #f6b53c);
+  --wash: linear-gradient(to right top, #15152a 0%, #0c0c11 55%, #22160d 100%);
   --cv-japanese: #3a2720;
   --cv-italian: #22321f;
   --cv-indian: #3a3017;
   --cv-mexican: #1c2b3b;
   --cv-middle-eastern: #2d2539;
-  --cv-default: #29251e;
+  --cv-default: #22202c;
 }
 
 @theme inline {
@@ -82,7 +91,10 @@
   --color-no-soft: var(--no-soft);
   --color-warn: var(--warn);
   --color-warn-soft: var(--warn-soft);
-  --font-sans: var(--font-figtree), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --color-act: var(--act);
+  --color-act-ink: var(--act-ink);
+  --font-sans: var(--font-onest), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, monospace;
 }
 
 html {
@@ -93,7 +105,7 @@ html {
 body {
   background: var(--bg);
   color: var(--ink);
-  font-family: var(--font-figtree), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+  font-family: var(--font-onest), ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   font-size: 16px;
   line-height: 1.45;
 }
@@ -139,10 +151,11 @@ body {
   }
   .btn:active { transform: scale(0.98); }
   .btn[disabled] { opacity: 0.5; cursor: not-allowed; transform: none; }
-  .btn-primary { background: var(--brand); color: var(--brand-ink); }
-  .btn-primary:hover { filter: brightness(1.04); }
-  .btn-secondary { background: var(--surf); color: var(--ink); }
-  .btn-secondary:hover { background: color-mix(in srgb, var(--surf) 80%, var(--line)); }
+  .btn-primary { background: var(--act); color: var(--act-ink); }
+  .btn-primary:hover { background: color-mix(in srgb, var(--act) 84%, var(--brand-text)); }
+  .btn-secondary { background: var(--card); color: var(--ink); box-shadow: inset 0 0 0 1.5px var(--line); }
+  .btn-secondary:hover { box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--ink) 35%, transparent); }
+  .btn-lg { min-height: 54px; padding: 0 26px; font-size: 16px; }
   .btn-danger { background: var(--no-soft); color: var(--no); }
   .btn-sm { min-height: 38px; padding: 0 14px; font-size: 14px; }
 
@@ -196,9 +209,34 @@ body {
 
   .label { font-size: 13px; font-weight: 600; color: var(--sub); }
 
-  .card { background: var(--card); border: 1px solid var(--line); border-radius: 18px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; }
+  /* Big rounded white panel that holds a whole section. */
+  .panel { background: var(--card); border-radius: 32px; border: 1px solid var(--line); }
+  /* Outlined mono tag (feature labels, step numbers). */
+  .tag {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding: 0 11px;
+    border-radius: 999px;
+    border: 1.25px solid color-mix(in srgb, var(--ink) 70%, transparent);
+    font-family: var(--font-plex-mono), ui-monospace, monospace;
+    font-size: 12px;
+    font-weight: 500;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .grad-text {
+    background: var(--grad);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    padding-bottom: 0.06em;
+  }
+  .wash { background: linear-gradient(to bottom, transparent 72%, var(--bg)), var(--wash); }
   /* Whole-card hit area for a link/button that only wraps the title (keeps its accessible name short). */
-  .stretch::after { content: ""; position: absolute; inset: 0; border-radius: 18px; }
+  .stretch::after { content: ""; position: absolute; inset: 0; border-radius: 22px; }
   .stretch:focus-visible { outline: none; }
   .stretch:focus-visible::after { outline: 2.5px solid var(--brand); outline-offset: 2px; }
 

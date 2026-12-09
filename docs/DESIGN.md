@@ -1,28 +1,28 @@
-# Design — "Saffron" (approved 2026-10-29)
+# Design — "Creator-bright" (2026-12-09)
 
-Dishwise is designed to feel like a polished consumer food app, but with its own look: a white (or warm-black) background, saffron for the main action, and green for "good match". It answers first and puts the reasons one tap away. It must not imitate any real delivery app's logo, colours or styling.
+Dishwise looks like a bright, modern consumer product page: a soft cool-grey wash, big white rounded panels, black pill buttons, a floating pill nav, and one rose→saffron gradient on the words that matter. The home page says what the app does in one line and offers two actions (find a restaurant, scan a menu). Saffron stays on the logo tile, green still means "good match", red still means "held back".
 
-This replaces direction C, "Marked-Up Menu", which used pen marks on a paper menu. That design was original but read as a concept piece rather than an app someone would use at a table.
+This replaces "Saffron" (2026-10-29), which was a denser delivery-app layout.
 
 ## Tokens (`src/app/globals.css`)
 | Token | Light | Dark | Use |
 | --- | --- | --- | --- |
-| `bg` / `card` | `#ffffff` / `#ffffff` | `#15130f` / `#201d17` | Page and cards |
-| `ink` / `sub` | `#1c1913` / `#6a6355` | `#f5f0e6` / `#aaa497` | Text, secondary text |
-| `line` / `surf` | `#ece5d6` / `#f7f2e8` | `#322d24` / `#29251e` | Hairlines; chips, secondary buttons |
-| `brand` | `#f2a71b` | `#f6b53c` | Primary button, logo tile, focus ring |
-| `brand-text` | `#8a5a00` | `#f6b53c` | Text links (saffron fails contrast as text on white) |
-| `ok` / `ok-soft` | `#157a55` / `#e2f3eb` | `#6fd3a5` / `#173327` | Strong match, positive reasons |
-| `no` / `no-soft` | `#c2352b` / `#fbe9e7` | `#ff8a7a` / `#3a1d19` | Held back, conflicts, negative reasons |
-| `warn` / `warn-soft` | `#855800` / `#fff1d2` | `#f2c66b` / `#33290f` | Uncertain OCR reads, "confirm with staff" |
-| `cv-*` | soft pastels | muted darks | Cover-art backgrounds, one per cuisine |
+| `bg` / `card` | `#f4f3f7` / `#ffffff` | `#0c0c11` / `#17171e` | Page; cards and panels |
+| `ink` / `sub` | `#0d0d12` / `#5b5b69` | `#f4f4f7` / `#a3a3b2` | Text, secondary text |
+| `line` / `surf` | `#e3e2ea` / `#efeef4` | `#2a2a35` / `#20202a` | Hairlines; chips, list rows, inputs |
+| `act` / `act-ink` | `#0d0d12` / `#fff` | `#f4f4f7` / `#0c0c11` | Primary pill buttons, active tab |
+| `brand` | `#f2a71b` | `#f6b53c` | Logo tile, focus ring |
+| `brand-text` | `#c2410c` | `#fb923c` | Text links |
+| `grad` | rose → orange → saffron | lighter | `.grad-text` headline keyword only |
+| `wash` | lavender → grey → peach | deep navy → black → umber | Hero background |
+| `ok` / `no` / `warn` | unchanged | unchanged | Match, held back, uncertain reads |
 
-Dark mode is the default, whatever the system prefers, until the user picks a theme in the top bar. The choice is saved in `localStorage` (`dw-theme`), and an inline script in `<head>` sets `data-theme` before first paint, so the page never flashes the wrong theme.
+The theme follows the system setting until the user picks one in the top bar; the choice is saved in `localStorage` (`dw-theme`) and applied before first paint.
 
 ## Type
-- **Figtree** (Google Fonts, `next/font`) for everything, weights 400–900.
-- Display headings are 800–900 weight with tight tracking. Body text is 16 px with a line height of 1.45.
-- **Wordmark** (approved 2026-10-30): "Dishwise" in Figtree 800 beside the mark, a saffron tile holding a solid bowl with a tick rising from it like steam. One SVG (`MarkSvg` in `icons.tsx`) drives the top bar, favicon, Apple touch icon and share image, so the mark reads at 16 px.
+- **Onest** (Google Fonts, OFL, `next/font`) for everything, 400–800. Display headings are 700 with tight tracking (−0.035em).
+- **IBM Plex Mono** 500 (OFL) only for `.tag`: outlined uppercase labels such as step numbers and coverage.
+- Wordmark: unchanged (`MarkSvg`, bowl & tick on a saffron tile).
 
 ## Components
 | Component | Rule |
@@ -34,8 +34,8 @@ Dark mode is the default, whatever the system prefers, until the user picks a th
 | Taste editor | Chips cycle love → avoid → clear. Heat, diet and budget are radio groups. Allergies are checkboxes. |
 
 ## Layout
-- **Phone:** a single column with a bottom tab bar (Home, Scan, Saved, You) and safe-area padding.
-- **Laptop (768 px and up):** a sticky top bar holds the nav, the theme toggle and the Repository link. Results use three columns: section index, menu, and sticky top picks. This layout is designed for laptops, not stretched from the phone layout.
+- **Phone:** a single column with a floating pill tab bar (Home, Scan, Taste, Saved) and safe-area padding; account sits behind the person icon in the top pill.
+- **Laptop (768 px and up):** a floating pill top bar holds four links (Scan a menu, Your taste, Saved, How it works), the theme toggle, Log in and the Repository button. Results use three columns: section index, menu, and sticky top picks. This layout is designed for laptops, not stretched from the phone layout.
 - The content width is capped at 1240 px with 16 px side gutters, and there is no horizontal scroll at any width.
 
 ## Motion

@@ -7,7 +7,7 @@ const scoreOf = async (page: Page, dish: string) => {
 
 test("home shows a ranked example menu without sign-up", async ({ page }) => {
   await page.goto("/");
-  await expect(page.getByRole("heading", { name: "What should I order?" })).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Every menu, ranked for your taste." })).toBeVisible();
   await expect(page.getByText(/Ranked for an example taste/)).toBeVisible();
   await expect(page.getByText(/^\d+% match$/).first()).toBeVisible();
   await expect(page.getByText(/^(Contains|Usually has) shellfish$/)).toBeVisible();
@@ -137,18 +137,18 @@ test("the source code is one click from the home page", async ({ page }) => {
   await expect(link).toHaveAttribute("href", "https://github.com/bhnsadhu/dishwise");
 });
 
-test("theme defaults to dark even on a light system, can be switched, and the choice sticks", async ({ browser }) => {
+test("theme follows the system until chosen, can be switched, and the choice sticks", async ({ browser }) => {
   const ctx = await browser.newContext({ colorScheme: "light" });
   const page = await ctx.newPage();
   const theme = () => page.evaluate(() => document.documentElement.dataset.theme);
   await page.goto("/");
-  expect(await theme()).toBe("dark");
-  await page.getByRole("button", { name: /^(Light mode|Switch to light mode)$/ }).filter({ visible: true }).click();
   expect(await theme()).toBe("light");
+  await page.getByRole("button", { name: "Switch to dark mode" }).filter({ visible: true }).click();
+  expect(await theme()).toBe("dark");
   await page.reload();
-  expect(await theme()).toBe("light");
-  await page.getByRole("button", { name: /^(Dark mode|Switch to dark mode)$/ }).filter({ visible: true }).click();
   expect(await theme()).toBe("dark");
-  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(21, 19, 15)");
+  expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(12, 12, 17)");
+  await page.getByRole("button", { name: "Switch to light mode" }).filter({ visible: true }).click();
+  expect(await theme()).toBe("light");
   await ctx.close();
 });

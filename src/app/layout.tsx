@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Figtree } from "next/font/google";
+import { IBM_Plex_Mono, Onest } from "next/font/google";
 import { Suspense } from "react";
 import { AppShell, ShellBars } from "@/components/app-shell";
 import { THEME_SCRIPT } from "@/components/theme-toggle";
 import "./globals.css";
 
-const figtree = Figtree({ variable: "--font-figtree", subsets: ["latin"], weight: ["400", "500", "600", "700", "800", "900"] });
+const onest = Onest({ variable: "--font-onest", subsets: ["latin"], weight: ["400", "500", "600", "700", "800"] });
+const plexMono = IBM_Plex_Mono({ variable: "--font-plex-mono", subsets: ["latin"], weight: ["500"] });
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://dishwise.bhanusadhu.com"),
@@ -17,13 +18,16 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#15130f",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#f4f3f7" },
+    { media: "(prefers-color-scheme: dark)", color: "#0c0c11" },
+  ],
   viewportFit: "cover",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${figtree.variable} antialiased`} suppressHydrationWarning>
+    <html lang="en" className={`${onest.variable} ${plexMono.variable} antialiased`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>

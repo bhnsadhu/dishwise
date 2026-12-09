@@ -21,7 +21,7 @@ The OCR evaluation fixtures (`tests/ocr/`) are fictional menus written and rende
 The ingredient lexicon, dish archetypes and sample menus in `src/lib/` were written for Dishwise. The sample restaurants are fictional.
 
 ## Fonts
-Figtree (SIL Open Font License 1.1), via Google Fonts: self-hosted at build time by `next/font`, plus two Latin TTF weights in `assets/fonts/` for the generated share image.
+Onest and IBM Plex Mono (SIL Open Font License 1.1), via Google Fonts: self-hosted at build time by `next/font`. Figtree (SIL Open Font License 1.1): two Latin TTF weights in `assets/fonts/` for the generated share image.
 
 ## Runtime assets
 **PaddleOCR PP-OCRv6 tiny** text detection and recognition models and their character dictionary, in `assets/ocr/pp-ocrv6-tiny/`, served by the site. They are © PaddlePaddle Authors, Apache-2.0 ([PaddleOCR](https://github.com/PaddlePaddle/PaddleOCR)). The ONNX files were converted from PaddlePaddle's official weights by [OnnxOCR](https://github.com/jingsongliujing/OnnxOCR) (Apache-2.0) and taken unmodified from its PyPI wheel `onnxocr==4.0.0` (`onnxocr/models/ppocrv6/tiny/`), then renamed:

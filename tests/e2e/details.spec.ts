@@ -11,7 +11,7 @@ test("home ranks for an example taste until you set your own", async ({ page }) 
   await page.goto("/taste");
   await page.getByRole("button", { name: "olives: no preference" }).click();
   await page.goto("/");
-  await expect(page.getByText("Ranked for your taste")).toBeVisible();
+  await expect(page.getByText("Ranked for your taste", { exact: true })).toBeVisible();
   await expect(page.getByText(/Ranked for an example taste/)).toHaveCount(0);
 });
 
